@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>서울시 부동산 실거래가 · 자치구 순위</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">SEOUL</span>
+        <div>
+          <h1>부동산 실거래가 자치구 순위</h1>
+          <p class="sub">서울 열린데이터광장 · tbLnOpendataRtmsV · 최신 100건</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="sourceBadge" class="badge">데이터 불러오는 중</span>
+        <button id="reloadBtn" type="button">다시 불러오기</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpis" id="kpis">
+        <article class="kpi gold">
+          <span class="kpi-label">1위 자치구</span>
+          <strong id="kpiDistrict">—</strong>
+          <em id="kpiDistrictSub">최고 거래가 기준</em>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">최고 거래가</span>
+          <strong id="kpiMax">—</strong>
+          <em id="kpiMaxSub">표본 100건 중</em>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">평균 거래가</span>
+          <strong id="kpiAvg">—</strong>
+          <em id="kpiAvgSub">유효 거래 기준</em>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">분석 건수</span>
+          <strong id="kpiCount">—</strong>
+          <em id="kpiCountSub">전체 API 약 32만 건 중 상위 100</em>
+        </article>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" id="usageFilters"></div>
+        <div class="sorts">
+          <label for="sortBy">정렬</label>
+          <select id="sortBy">
+            <option value="max">최고 거래가</option>
+            <option value="avg">평균 거래가</option>
+            <option value="pyeong">㎡당 단가</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="layout">
+        <article class="panel rank-panel">
+          <div class="panel-head">
+            <h2>자치구 실거래가 순위</h2>
+            <p id="rankHint">최고 거래가 높은 순 · 최신 100건 표본</p>
+          </div>
+          <div id="rankList" class="rank-list"></div>
+        </article>
+
+        <article class="panel detail-panel">
+          <div class="panel-head">
+            <h2 id="detailTitle">거래 상세</h2>
+            <p id="detailHint">자치구를 선택하면 해당 거래만 봅니다.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>계약일</th>
+                  <th>자치구</th>
+                  <th>동 / 건물</th>
+                  <th>용도</th>
+                  <th>면적</th>
+                  <th>금액</th>
+                </tr>
+              </thead>
+              <tbody id="dealBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="status" class="status" hidden></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
